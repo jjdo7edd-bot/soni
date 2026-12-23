@@ -292,6 +292,7 @@
   /* ---------- sync tool ---------- */
   if(syncMode){
     document.body.classList.add('syncmode');
+    var _st=document.querySelector('.lyr-static'); if(_st) _st.style.display='none'; view.hidden=false; view.style.display='';
     var rec=[], nextLine=0, box=document.getElementById('syncLines'), out=document.getElementById('syncOut'), btns=[];
     try{ var saved=JSON.parse(localStorage.getItem('moonshine-sync')||'null'); if(saved&&saved.length) rec=saved; }catch(e){}
     LINES.forEach(function(text,i){
