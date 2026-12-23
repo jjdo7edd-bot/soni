@@ -225,10 +225,10 @@
 </main>
 <script>
 (function(){
-  var LINES = ["You just slipped in like the moonlight,", "Who are you", "Younger friend of mine,", "Since when did you", "Come closer to me,", "And become my moonshine?", "Opening a small stream in my calm day,", "leaving a smile on a stoic face.", "Who are you, my little moonshine?", "Spilling silver light inside my mind.", "No sound, no warning, you just stay,", "Turning my quiet night so bright.", "If I’m with you, even six cups of coffee a day", "taste sweet.", "That’s how I, leaning on you,", "was drawing out a new me.", "you're such a goofy little mystery."];
-  var SEQ = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 0, 1, 16];
+  var LINES = ["You just slipped in like the moonlight,", "Who are you.", "Younger friend of mine,", "Since when did you come closer to me,", "And become my moonshine Opening a small stream", "in my calm day, leaving a smile on a stoic face.", "Who are you, my little moonshine", "Spilling silver light inside my mind.", "No sound, no warning, you just stay,", "Turning my quiet night so bright.", "If I’m with you, even six cups of coffee a day", "taste sweet.", "That’s how I, leaning on you,", "was drawing out a new me.", "you're such a goofy little mystery.", "who are you"];
+  var SEQ = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 6, 7, 8, 9, 0, 15, 14];
   /* [시작 초, 줄 번호] — 줄 번호 -1 은 간주(♪). */
-  var TIMELINE = /*TIMELINE*/[[0, -1], [2.14, 0], [5.96, 1], [11.23, 2], [14.55, 3], [15.98, 4], [18.95, 5], [21.07, 6], [25.72, 7], [29.42, 8], [34.73, 9], [39.45, 10], [43.06, 11], [49.29, 12], [54.34, 13], [60.35, 14], [63.17, 15], [70.36, 8], [72.76, 9], [77.45, 10], [82.29, 11], [86.6, -1], [89.4, 0], [91.4, 1], [96.3, 16], [103.2, -1]]/*END*/;
+  var TIMELINE = /*TIMELINE*/[[0, -1], [2.14, 0], [5.96, 1], [11.23, 2], [14.55, 3], [18.95, 4], [23.45, 5], [29.42, 6], [34.73, 7], [39.45, 8], [43.06, 9], [49.29, 10], [54.34, 11], [60.35, 12], [63.17, 13], [70.36, 6], [72.76, 7], [77.45, 8], [82.29, 9], [86.6, -1], [89.4, 0], [91.4, 15], [96.3, 14], [103.2, -1]]/*END*/;
 
   var audio=document.getElementById('audio'), pp=document.getElementById('pp'), player=document.getElementById('player');
   var seek=document.getElementById('seek'), cur=document.getElementById('cur'), dur=document.getElementById('dur');
