@@ -171,6 +171,11 @@
     11%{transform:translateY(var(--y)) rotate(var(--r)) scaleY(1)}
   }
   @media (prefers-reduced-motion:reduce){.ttl .k{animation:none}}
+
+  /* ---------- static lyrics ---------- */
+  .lyr-static{padding:10px 24px 18px}
+  .lyr-static p{margin:0 0 20px;font-size:14px;line-height:1.9;color:var(--soft);text-align:center;word-break:keep-all}
+  .lyr-static p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -214,7 +219,7 @@
 
   <section class="lyricbox" aria-label="가사">
     <h3>LYRICS</h3>
-    <div class="lyr-view" id="view"><ol class="lyr-list" id="lyr"></ol></div>
+    <div class="lyr-static"><p>You just slipped in like the moonlight,<br>Who are you.</p><p>Younger friend of mine,<br>Since when did you come closer to me,<br>And become my moonshine Opening a small stream<br>in my calm day, leaving a smile on a stoic face.</p><p>Who are you, my little moonshine<br>Spilling silver light inside my mind.<br>No sound, no warning, you just stay,<br>Turning my quiet night so bright.</p><p>If I’m with you, even six cups of coffee a day<br>taste sweet.</p><p>That’s how I, leaning on you,<br>was drawing out a new me.</p><p>Who are you, my little moonshine<br>Spilling silver light inside my mind.<br>No sound, no warning, you just stay,<br>Turning my quiet night so bright.</p><p>You just slipped in like the moonlight,<br>who are you<br>you're such a goofy little mystery.</p></div><div class="lyr-view" id="view" hidden style="display:none"><ol class="lyr-list" id="lyr"></ol></div>
   </section>
 
   <footer>
