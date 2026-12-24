@@ -155,7 +155,6 @@
   .snow i{position:absolute;top:-4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 70%);opacity:var(--o);animation:fall 10s linear infinite,sway 3s ease-in-out infinite alternate}
   @keyframes fall{from{top:-4%}to{top:104%}}
   @keyframes sway{from{transform:translateX(calc(var(--sw) * -1))}to{transform:translateX(var(--sw))}}
-  @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
   /* ---------- piano-key title over cover ---------- */
   .cover{--u:calc((min(100vw, 480px) - 44px) / 100)}
@@ -171,7 +170,6 @@
     8%{transform:translateY(calc(var(--y) - .05em)) rotate(var(--r)) scaleY(1.04)}
     11%{transform:translateY(var(--y)) rotate(var(--r)) scaleY(1)}
   }
-  @media (prefers-reduced-motion:reduce){.ttl .k{animation:none}}
 
   /* ---------- static lyrics ---------- */
   .lyr-static{padding:10px 24px 18px}
