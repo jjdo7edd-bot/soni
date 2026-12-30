@@ -173,7 +173,7 @@
     els.forEach(function(e,k){ e.classList.toggle('on',k===i); if(k===i) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current'); });
     seek.value=0; seek.style.setProperty('--p','0%'); cur.textContent='0:00'; dur.textContent=fmt(t.dur);
     showLyrics(t,i); updRp();
-    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Jed',album:'바람이 되어',artwork:[{src:'cover.jpg',sizes:'1600x1067',type:'image/jpeg'}]}); }catch(e){} }
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Jed',album:'바람이 되어',artwork:[{src:new URL(t.thumb,location.href).href,type:'image/jpeg'}]}); }catch(e){} }
     if(play){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
   }
   function next(auto){ if(idx<T.length-1) load(idx+1,true); else if(repeatAll) load(0,true); else if(!auto) load(0,true); }
@@ -191,7 +191,15 @@
   audio.addEventListener('timeupdate',function(){ cur.textContent=fmt(audio.currentTime); hl(); if(!seeking&&audio.duration){ var v=audio.currentTime/audio.duration*1000; seek.value=v; seek.style.setProperty('--p',(v/10)+'%'); } });
   seek.addEventListener('input',function(){ seeking=true; seek.style.setProperty('--p',(seek.value/10)+'%'); if(audio.duration) cur.textContent=fmt(seek.value/1000*audio.duration); });
   seek.addEventListener('change',function(){ if(audio.duration) audio.currentTime=seek.value/1000*audio.duration; seeking=false; });
-  if('mediaSession' in navigator){ try{ navigator.mediaSession.setActionHandler('nexttrack',function(){ next(false); }); navigator.mediaSession.setActionHandler('previoustrack',prev); }catch(e){} }
+  function setMS(){
+    if(!('mediaSession' in navigator)) return;
+    var ms=navigator.mediaSession;
+    ['seekbackward','seekforward'].forEach(function(k){ try{ ms.setActionHandler(k,null); }catch(e){} });
+    try{ ms.setActionHandler('previoustrack',function(){ load(Math.max(0,idx-1),true); }); }catch(e){}
+    try{ ms.setActionHandler('nexttrack',function(){ next(false); }); }catch(e){}
+    try{ ms.setActionHandler('play',function(){ var q=audio.play(); if(q&&q.catch) q.catch(function(){}); }); ms.setActionHandler('pause',function(){ audio.pause(); }); }catch(e){}
+  }
+  setMS(); audio.addEventListener('play',setMS);
 
   if(/[?&]sync\b/.test(location.search)){
     var box=document.getElementById('sync'); box.hidden=false;
