@@ -27,7 +27,7 @@
   .head .meta{margin:6px 0 0;font-size:13px;color:var(--muted)}
   .head .credit{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
 
-  .now{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+  .now{margin-top:22px;padding:16px 18px 10px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
   .nowtop{display:flex;align-items:center;gap:14px}
   .nowtop img{width:64px;height:43px;object-fit:cover;border-radius:8px;flex:0 0 auto}
   .nowtop .t{margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -38,13 +38,13 @@
   .seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;border:0}
   .seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
   .times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
-  .ctrl button{background:transparent;border:1px solid var(--line);color:#fff;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
+  .ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
+  .ctrl button{background:transparent;border:1px solid var(--line);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
   .ctrl button:hover{border-color:rgba(255,255,255,.4)}
   .ctrl button:focus-visible,.trk:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .ctrl .pp{width:62px;height:62px;border-color:rgba(255,255,255,.35)}
-  .ctrl svg{width:20px;height:20px}.ctrl .pp svg{width:24px;height:24px}
-  .ctrl .rep{width:44px;height:44px;opacity:.5}
+  .ctrl .pp{width:48px;height:48px;border-color:rgba(255,255,255,.35)}
+  .ctrl svg{width:16px;height:16px}.ctrl .pp svg{width:20px;height:20px}
+  .ctrl .rep,.ctrl .lyr{width:34px;height:34px;opacity:.55}.ctrl .lyr:hover{opacity:1}
   .ctrl .rep[aria-pressed="true"]{opacity:1;border-color:var(--accent);color:var(--accent)}
   .i-pause{display:none}.playing .i-play{display:none}.playing .i-pause{display:block}
 
@@ -102,7 +102,7 @@
       <button type="button" id="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 12.86a1 1 0 0 1 0-1.72l9.5-6.5A1 1 0 0 1 20 5.5z"/></svg></button>
       <button type="button" class="pp" id="pp" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
       <button type="button" id="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86L15 12.86a1 1 0 0 0 0-1.72L5.5 4.64A1 1 0 0 0 4 5.5z"/></svg></button>
-      <span style="width:44px" aria-hidden="true"></span>
+      <button type="button" class="lyr" id="lyr" aria-label="가사 보기"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h9M3 9h9M3 13h6"/><path d="M15 4v8.2"/><circle cx="13.4" cy="13.6" r="1.9"/></svg></button>
     </div>
     <audio id="audio" preload="metadata"></audio>
   </section>
@@ -173,6 +173,7 @@
   pp.addEventListener('click',function(){ if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } else audio.pause(); });
   document.getElementById('next').addEventListener('click',function(){ next(false); });
   document.getElementById('prev').addEventListener('click',prev);
+  document.getElementById('lyr').addEventListener('click',function(){ if(shown!==idx){ showLyrics(T[idx],idx); hl(); } var sec=document.querySelector('.lyrics'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); });
   rep.addEventListener('click',function(){ repeatAll=!repeatAll; rep.setAttribute('aria-pressed',repeatAll?'true':'false'); });
   audio.addEventListener('play',function(){ now.classList.add('playing'); pp.setAttribute('aria-label','일시정지'); });
   audio.addEventListener('pause',function(){ now.classList.remove('playing'); pp.setAttribute('aria-label','재생'); });
