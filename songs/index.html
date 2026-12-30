@@ -56,13 +56,16 @@
   .trk{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;padding:13px 6px 13px 16px;background:transparent;border:0;color:var(--soft);text-align:left;cursor:pointer;font:inherit}
   .trk .no{width:18px;flex:0 0 auto;font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
   .trk .tt{flex:1 1 auto;min-width:0;font-size:14px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lyb{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:var(--muted);cursor:pointer}
-  .lyb:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .lyb{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:#fff;cursor:pointer}
+  .lyb:hover,.rpb:hover{background:rgba(255,255,255,.08)}
+  .rpb{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:#fff;cursor:pointer}
+  .rpb svg{width:14px;height:14px}.rpb .rp-pa{display:none}.rpb.playing .rp-pl{display:none}.rpb.playing .rp-pa{display:block}
+  .rpb.on{color:var(--accent)}
+  .rpb:focus-visible{outline:3px solid #fff;outline-offset:1px}
   .lyb svg{width:17px;height:17px}
   .lyb:focus-visible{outline:3px solid #fff;outline-offset:1px}
-  .list li .d{flex:0 0 auto;padding:0 16px 0 4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .list li .d{flex:0 0 auto;width:34px;text-align:right;padding:0 16px 0 4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   .trk.on{color:#fff}.trk.on .tt{font-weight:300;font-size:15.6px;color:var(--accent)}.trk.on .no{color:var(--accent)}
-  .lyb.on{color:var(--accent)}
 
   .lyrics{margin-top:20px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:var(--card)}
   .lyrics h2{margin:0 0 4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.32em;color:var(--accent)}
@@ -128,7 +131,8 @@
   var nt=document.getElementById('nt'), nn=document.getElementById('nn'), nimg=document.getElementById('nimg');
   var seek=document.getElementById('seek'), cur=document.getElementById('cur'), dur=document.getElementById('dur');
   var lt=document.getElementById('lt'), lb=document.getElementById('lb'), rep=document.getElementById('rep'), pp=document.getElementById('pp');
-  var idx=0, seeking=false, repeatAll=false, els=[], lys=[];
+  var idx=0, seeking=false, repeatAll=false, els=[], lys=[], rps=[];
+  function updRp(){ rps.forEach(function(e,k){ var on=k===idx, pl=on&&!audio.paused; e.classList.toggle('on',on&&pl); e.classList.toggle('playing',pl); e.setAttribute('aria-label',T[k].title+(pl?' 일시정지':' 재생')); }); }
   function fmt(s){ if(!isFinite(s)) s=0; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   var total=T.reduce(function(s,t){return s+t.dur;},0);
   document.getElementById('meta').textContent=T.length+'곡 · '+Math.round(total/60)+'분';
@@ -140,8 +144,11 @@
     var ly=document.createElement('button'); ly.type='button'; ly.className='lyb'; ly.setAttribute('aria-label',t.title+' 가사 보기');
     ly.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h9M3 9h9M3 13h6"/><path d="M15 4v8.2"/><circle cx="13.4" cy="13.6" r="1.9"/></svg>';
     ly.addEventListener('click',function(){ showLyrics(T[i],i); hl(); var sec=document.querySelector('.lyrics'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); });
+    var rp=document.createElement('button'); rp.type='button'; rp.className='rpb'; rp.setAttribute('aria-label',t.title+' 재생');
+    rp.innerHTML='<svg class="rp-pl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg class="rp-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4.5" height="16" rx="1" fill="currentColor"/></svg>';
+    rp.addEventListener('click',function(){ if(idx===i&&audio.src){ if(audio.paused){ var q=audio.play(); if(q&&q.catch) q.catch(function(){}); } else audio.pause(); } else load(i,true); });
     var d=document.createElement('span'); d.className='d'; d.textContent=fmt(t.dur);
-    li.appendChild(b); li.appendChild(ly); li.appendChild(d); list.appendChild(li); els.push(b); lys.push(ly);
+    li.appendChild(b); li.appendChild(rp); li.appendChild(ly); li.appendChild(d); list.appendChild(li); els.push(b); lys.push(ly); rps.push(rp);
   });
   var lines=[], act=-1, shown=-1;
   function showLyrics(t,i){
@@ -165,7 +172,7 @@
     nt.textContent=t.title; nn.textContent='Track '+(i+1)+' / '+T.length; nimg.src=t.thumb; setCov(t.thumb);
     els.forEach(function(e,k){ e.classList.toggle('on',k===i); if(k===i) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current'); });
     seek.value=0; seek.style.setProperty('--p','0%'); cur.textContent='0:00'; dur.textContent=fmt(t.dur);
-    showLyrics(t,i);
+    showLyrics(t,i); updRp();
     if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Jed',album:'바람이 되어',artwork:[{src:'cover.jpg',sizes:'1600x1067',type:'image/jpeg'}]}); }catch(e){} }
     if(play){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
   }
@@ -176,6 +183,7 @@
   document.getElementById('prev').addEventListener('click',prev);
   document.getElementById('lyr').addEventListener('click',function(){ if(shown!==idx){ showLyrics(T[idx],idx); hl(); } var sec=document.querySelector('.lyrics'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); });
   rep.addEventListener('click',function(){ repeatAll=!repeatAll; rep.setAttribute('aria-pressed',repeatAll?'true':'false'); });
+  audio.addEventListener('play',updRp); audio.addEventListener('pause',updRp);
   audio.addEventListener('play',function(){ now.classList.add('playing'); pp.setAttribute('aria-label','일시정지'); });
   audio.addEventListener('pause',function(){ now.classList.remove('playing'); pp.setAttribute('aria-label','재생'); });
   audio.addEventListener('ended',function(){ next(true); });
