@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs by Jed</title>
+<meta name="description" content="Jed의 노래 9곡 · Lyrics &amp; Arrangement by Jed · Music made with Suno">
+<meta property="og:type" content="music.playlist">
+<meta property="og:title" content="Songs by Jed">
+<meta property="og:description" content="9곡 플레이리스트 · by Jed">
+<meta property="og:image" content="https://jjdo7edd-bot.github.io/soni/songs/cover-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  :root{--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.05);--soft:#d8e0f0;--muted:#9fabc8;--accent:#9fd8ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;color:#fff;font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;background:#0a1122 radial-gradient(120% 900px at 50% 0%,#24406a 0%,#111d36 55%,#0a1122 100%) no-repeat;min-height:100%}
+  main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+  .cover{display:block;width:100%;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .head{margin-top:20px;text-align:center}
+  .head h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.01em}
+  .head .meta{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .head .credit{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+
+  .now{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+  .nowtop{display:flex;align-items:center;gap:14px}
+  .nowtop img{width:64px;height:43px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+  .nowtop .t{margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nowtop .n{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .seek{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:14px 0 0;cursor:pointer;--p:0%}
+  .seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.18) var(--p))}
+  .seek::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.18) var(--p))}
+  .seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;border:0}
+  .seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
+  .times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+  .ctrl button{background:transparent;border:1px solid var(--line);color:#fff;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
+  .ctrl button:hover{border-color:rgba(255,255,255,.4)}
+  .ctrl button:focus-visible,.trk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .ctrl .pp{width:62px;height:62px;border-color:rgba(255,255,255,.35)}
+  .ctrl svg{width:20px;height:20px}.ctrl .pp svg{width:24px;height:24px}
+  .ctrl .rep{width:44px;height:44px;opacity:.5}
+  .ctrl .rep[aria-pressed="true"]{opacity:1;border-color:var(--accent);color:var(--accent)}
+  .i-pause{display:none}.playing .i-play{display:none}.playing .i-pause{display:block}
+
+  .list{margin:20px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+  .trk{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.07);color:var(--soft);text-align:left;cursor:pointer;font:inherit}
+  .list li:first-child .trk{border-top:0}
+  .trk:hover{background:rgba(255,255,255,.04)}
+  .trk .no{width:20px;flex:0 0 auto;font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .trk img{width:48px;height:32px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+  .trk .tt{flex:1 1 auto;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trk .d{flex:0 0 auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .trk.on{color:#fff}.trk.on .tt{font-weight:700;color:var(--accent)}.trk.on .no{color:var(--accent)}
+
+  .lyrics{margin-top:20px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:var(--card)}
+  .lyrics h2{margin:0 0 4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.32em;color:var(--accent)}
+  .lyrics h3{margin:0 0 18px;text-align:center;font-size:15px;font-weight:700}
+  .lyrics p{margin:0 0 18px;text-align:center;font-size:14px;line-height:1.9;color:var(--soft);word-break:keep-all}
+  .lyrics p:last-child{margin-bottom:0}
+  footer{margin-top:30px;text-align:center;font-size:12px;line-height:1.8;color:var(--muted)}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <img class="cover" src="cover.jpg" alt="Songs by Jed — 2026 · 9 songs">
+  <section class="head">
+    <h1>Songs by Jed</h1>
+    <p class="meta" id="meta"></p>
+    <p class="credit">Lyrics &amp; Arrangement by Jed<br>Music made with Suno<br>Design by Jed</p>
+  </section>
+
+  <section class="now" id="now" aria-label="지금 재생 중">
+    <div class="nowtop"><img id="nimg" src="thumb.jpg" alt=""><div style="min-width:0"><p class="t" id="nt"></p><p class="n" id="nn"></p></div></div>
+    <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <div class="ctrl">
+      <button type="button" class="rep" id="rep" aria-pressed="false" aria-label="전체 반복"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+      <button type="button" id="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 12.86a1 1 0 0 1 0-1.72l9.5-6.5A1 1 0 0 1 20 5.5z"/></svg></button>
+      <button type="button" class="pp" id="pp" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+      <button type="button" id="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86L15 12.86a1 1 0 0 0 0-1.72L5.5 4.64A1 1 0 0 0 4 5.5z"/></svg></button>
+      <span style="width:44px" aria-hidden="true"></span>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <ol class="list" id="list"></ol>
+
+  <section class="lyrics" aria-label="가사"><h2>LYRICS</h2><h3 id="lt"></h3><div id="lb"></div></section>
+
+  <footer>by <b>Jed</b> · jakjakstudio<br>Lyrics &amp; Arrangement by Jed · Music made with Suno · Design by Jed</footer>
+</main>
+<script>
+(function(){
+  var T=[{"title": "바람 되어 날아갈 거야 1", "file": "01.mp3", "dur": 178, "lyrics": [["어제의 나는 어제에 두고", "길을 벗어나 이끄는 대로 가", "같은 시간이라도 나를 믿으며", "잡히지 않는 꿈을 안아"], ["정답은 없어 언젠가 다시 물으면", "모든 게 길이라고 멈춰 선 내게 말해", "다시 시작이고 여전히 숨 쉬니까", "맑은 곳을 향해 바람 되어 날아갈 거야"], ["모든 순간이 나의 일부", "숫자 없는 나로 살 거야", "모두가 반짝이는 세상에서", "빛나지 않고 살아갈 거야"], ["정답은 없어 언젠가 다시 물으면", "모든 게 길이라고 멈춰 선 내게 말해", "기억하지 않아 잘하지도 않아", "자유로운 곳으로 바람 되어 날아갈 거야"], ["음- 바람이 될 거야"], ["음- 나는 날아", "그리운 너를 만날 거야"]], "thumb": "thumb.jpg"}, {"title": "바람 되어 날아갈 거야 2", "file": "02.mp3", "dur": 159, "lyrics": [["어제의 나는 어제에 두고", "길을 벗어나 이끄는 대로 가", "같은 시간이라도 나를 믿으며", "잡히지 않는 꿈을 안아"], ["정답은 없어 언젠가 다시 물으면", "모든 게 길이라고 멈춰 선 내게 말해", "다시 시작이고 여전히 숨 쉬니까", "맑은 곳을 향해 바람 되어 날아갈 거야"], ["모든 순간이 나의 일부", "숫자 없는 나로 살 거야", "모두가 반짝이는 세상에서", "빛나지 않고 살아갈 거야"], ["정답은 없어 언젠가 다시 물으면", "모든 게 길이라고 멈춰 선 내게 말해", "기억하지 않아 잘하지도 않아", "자유로운 곳으로 바람 되어 날아갈 거야"], ["음- 바람이 될 거야"], ["음- 나는 날아", "그리운 너를 만날 거야"]], "thumb": "thumb.jpg"}, {"title": "바람이 될 거야", "file": "03.mp3", "dur": 127, "lyrics": [["어제의 나는 어제에 두고", "길을 벗어나 이끄는 대로 가", "같은 시간이라도 나를 믿으며", "잡히지 않는 꿈을 안아"], ["어디에도 정답은 없어", "언젠가 다시 물으면", "모든 게 길이었다고", "멈춰 선 나에게 말해 줘"], ["나는 여전히 시작이고", "나는 여전히 숨 쉬니까", "가장 맑은 곳을 향해", "바람이 되어 날아갈 거야"], ["모든 순간이 나의 일부", "숫자 없는 나로 살 거야", "모두가 반짝이는 세상에서", "빛나지 않고 살아갈 거야"], ["어디에도 정답은 없어", "언젠가 다시 물으면", "모든 게 길이었다고", "멈춰 선 나에게 말해 줘"], ["기억하지 않아도 돼", "잘 해내지 않아도 돼", "가장 자유로운 곳으로", "바람이 되어 날아갈 거야"], ["음- 바람이 될 거야"], ["음- 나는 날아", "그리운 너를 만날 거야"]], "thumb": "thumb.jpg"}, {"title": "나는 아직 살아가는 중", "file": "04.mp3", "dur": 186, "lyrics": [["하고 싶은 것도 되고 싶은 것도 없이", "생각보다 일찍 여기 와 있네", "거울 속의 나는 점점 낯설어지고", "서른둘의 내가 아직 여기 남아"], ["가만히 나에게 다시 물어봐", "아직도 무엇을 위해 사는지 몰라도", "지나온 날들이 헛된 건 아니야", "조금은 느려도 나는 아직 살아가는 중"], ["어릴 적 그려 둔 수많은 내일은 어디 있을까", "잘 살아온 걸까 놓쳐 버린 건 없을까", "묻지 못한 질문들이 오늘도 나를 붙잡아", "세월은 나를 앞서 가고 어린 내 영혼은", "시간을 따라가지 못해 답답해해"], ["괜찮다는 말로 하루를 접으며", "내 계절도 조금씩 늙어 갔나 봐", "그래도 한 걸음 다시 걸어가", "여전히 어디로 가는지 몰라도", "지나온 날들이 헛된 건 아니야", "조금은 느려도 나는 아직 살아가는 중"], ["어쩌면 산다는 건 무얼 이루는 게 아니라", "버텨 낸 시간 속에서", "나를 잃지 않는 일인지도 몰라", "괜찮아, 아직 끝난 건 아니야", "돌아갈 수 없는 시간 앞에 서 있어도", "조금은 느려도 나는 아직 살아가는 중"], ["나는 아직 나를 살아가는 중"]], "thumb": "thumb.jpg"}, {"title": "나를 살아가는 중", "file": "05.mp3", "dur": 244, "lyrics": [["하고 싶은 것도 되고 싶은 것도 없이", "생각보다 일찍 여기 와 있네", "거울 속의 나는 점점 낯설어지고", "서른둘의 내가 아직 여기 남아"], ["가만히 나에게 다시 물어봐", "아직도 무엇을 위해 사는지 몰라도", "지나온 날들이 헛된 건 아니야", "조금은 느려도 나를 살아가는 중"], ["어릴 적 그려 둔 수많은 내일은 어디 있을까", "잘 살아온 걸까 놓쳐 버린 건 없을까", "묻지 못한 질문들이 오늘도 나를 붙잡아", "세월은 나를 앞서 가고 어린 내 영혼은", "시간을 따라가지 못해 답답해해"], ["괜찮다는 말로 하루를 접으며", "내 계절도 조금씩 늙어 갔나 봐", "그래도 한 걸음 다시 걸어가", "여전히 어디로 가는지 몰라도", "지나온 날들이 헛된 건 아니야", "조금은 느려도 나를 살아가는 중"], ["어쩌면 산다는 건 무얼 이루는 게 아니라", "버텨 낸 시간 속에서", "나를 잃지 않는 일인지도 몰라", "괜찮아, 아직 끝난 건 아니야", "돌아갈 수 없는 시간 앞에 서 있어도", "조금은 느려도 나를 살아가는 중"], ["나는 아직 나를 살아가는 중"]], "thumb": "thumb.jpg"}, {"title": "너는 이미 잘 하고 있어", "file": "../soni.mp3", "dur": 60, "thumb": "../cover-og2.jpg", "lyrics": [["아침 공기 차가워도 괜찮아"], ["네 손안의 연필이 길을 열어", "한 장씩 넘긴 날들이 모여", "오늘의 너를 여기 데려왔어"], ["숨을 고르고, 고개를 들어", "네가 해온 만큼이면 충분해"], ["괜찮아, 너는 이미 잘하고 있어", "한 문제씩 네 속도로 가면 돼", "작은 용기 모아 크게 웃어 봐", "오늘의 끝에 네가 기다려"], ["잘해낼 거야, 너답게 빛나."]]}, {"title": "다시 만날 그 날", "file": "../kongi/kongi.mp3", "dur": 105, "thumb": "../kongi/cover-og.jpg", "lyrics": [["이별이 스며들고 있던 시간을", "나는 미처 알아채지 못했지", "네 온기가 내 품을 떠나가던 그 밤", "그토록 아플 줄이야"], ["조금만 더 안아줄 걸 함께 해 줄 걸", "나를 보던 마지막 그 눈빛도 잊혀지질 않아", "너 없는 하루, 하루가 고통이 되고", "끝없이 반복되는 시간 속에 갇혔어"], ["무지개 저편에서 편히 쉬고 있을 너를", "다시 돌아오라 바라는 건 내 욕심일까", "미안한 마음에 눈물 흘러 너를 기다려", "다시 만날 그 날을 위해 마음을 정리해"]]}, {"title": "엄마 아빠 고맙습니다", "file": "../thanks/thanks.mp3", "dur": 270, "thumb": "../thanks/cover-og.jpg", "lyrics": [["낳아 주신 그날부터", "두 분의 사랑으로 품어 주셨죠", "서툰 걸음마다 곁을 지키며", "내가 어른이 될 때까지"], ["당신의 하루는 늘 고단했고", "자신보다 우리를 먼저 지켰죠", "힘들었을 그 모든 날을", "이제야 조금 헤아려 봅니다"], ["무엇으로 갚을 수 있을까요", "미안한 마음, 고마운 마음", "말로 다 담을 수 없는 사랑", "오늘 두 분께 올립니다"], ["엄마 아빠, 참 고맙습니다", "내게 삶을 선물해 주셔서", "세상 누구보다 훌륭하고", "내가 가장 존경하는 분", "여든의 삶을 통해 내게 주신", "두 분의 사랑에 감사합니다"], ["자신을 돌볼 겨를도 없이", "우리의 내일을 위해 사셨죠", "그 성실하고 고단한 인생을", "진심으로 존경합니다"], ["이제는 두 분의 작은 소원", "하나씩 함께 이뤄 가고 싶어요", "받은 사랑을 다 갚진 못해도", "곁에서 오래 사랑할게요"], ["엄마 아빠, 참 고맙습니다", "내가 어른이 되도록 이끌어 주셔서", "세상 누구보다 훌륭하고", "내가 가장 존경하는 분", "여든의 삶 위에 주님의 은혜", "두 분의 날마다 함께하길", "사랑합니다. 하상대 아빠, 김태순 엄마", "오래도록 건강하세요"], ["내 부모님이 되어 주셔서", "참 고맙습니다"]]}, {"title": "Who Are You, Moonshine", "file": "../moonshine/moonshine.mp3", "dur": 110, "thumb": "../moonshine/cover-og.jpg", "lyrics": [["You just slipped in like the moonlight,", "Who are you."], ["Younger friend of mine,", "Since when did you come closer to me,", "And become my moonshine Opening a small stream", "in my calm day, leaving a smile on a stoic face."], ["Who are you, my little moonshine", "Spilling silver light inside my mind.", "No sound, no warning, you just stay,", "Turning my quiet night so bright."], ["If I’m with you, even six cups of coffee a day", "taste sweet."], ["That’s how I, leaning on you,", "was drawing out a new me."], ["Who are you, my little moonshine", "Spilling silver light inside my mind.", "No sound, no warning, you just stay,", "Turning my quiet night so bright."], ["You just slipped in like the moonlight,", "who are you", "you're such a goofy little mystery."]]}];
+  var audio=document.getElementById('audio'), now=document.getElementById('now'), list=document.getElementById('list');
+  var nt=document.getElementById('nt'), nn=document.getElementById('nn'), nimg=document.getElementById('nimg');
+  var seek=document.getElementById('seek'), cur=document.getElementById('cur'), dur=document.getElementById('dur');
+  var lt=document.getElementById('lt'), lb=document.getElementById('lb'), rep=document.getElementById('rep'), pp=document.getElementById('pp');
+  var idx=0, seeking=false, repeatAll=false, els=[];
+  function fmt(s){ if(!isFinite(s)) s=0; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  var total=T.reduce(function(s,t){return s+t.dur;},0);
+  document.getElementById('meta').textContent=T.length+'곡 · '+Math.round(total/60)+'분';
+  T.forEach(function(t,i){
+    var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.className='trk';
+    b.innerHTML='<span class="no"></span><img alt=""><span class="tt"></span><span class="d"></span>';
+    b.querySelector('.no').textContent=i+1; b.querySelector('img').src=t.thumb; b.querySelector('.tt').textContent=t.title; b.querySelector('.d').textContent=fmt(t.dur);
+    b.addEventListener('click',function(){ load(i,true); });
+    li.appendChild(b); list.appendChild(li); els.push(b);
+  });
+  function showLyrics(t){
+    lt.textContent=t.title; lb.innerHTML='';
+    t.lyrics.forEach(function(st){ var p=document.createElement('p'); st.forEach(function(line,k){ if(k) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(line)); }); lb.appendChild(p); });
+  }
+  function load(i,play){
+    idx=i; var t=T[i]; audio.src=t.file;
+    nt.textContent=t.title; nn.textContent='Track '+(i+1)+' / '+T.length; nimg.src=t.thumb;
+    els.forEach(function(e,k){ e.classList.toggle('on',k===i); if(k===i) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current'); });
+    seek.value=0; seek.style.setProperty('--p','0%'); cur.textContent='0:00'; dur.textContent=fmt(t.dur);
+    showLyrics(t);
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'Jed',album:'Songs by Jed',artwork:[{src:'cover.jpg',sizes:'1600x1067',type:'image/jpeg'}]}); }catch(e){} }
+    if(play){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  function next(auto){ if(idx<T.length-1) load(idx+1,true); else if(repeatAll) load(0,true); else if(!auto) load(0,true); }
+  function prev(){ if(audio.currentTime>3) audio.currentTime=0; else load(Math.max(0,idx-1),true); }
+  pp.addEventListener('click',function(){ if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); } else audio.pause(); });
+  document.getElementById('next').addEventListener('click',function(){ next(false); });
+  document.getElementById('prev').addEventListener('click',prev);
+  rep.addEventListener('click',function(){ repeatAll=!repeatAll; rep.setAttribute('aria-pressed',repeatAll?'true':'false'); });
+  audio.addEventListener('play',function(){ now.classList.add('playing'); pp.setAttribute('aria-label','일시정지'); });
+  audio.addEventListener('pause',function(){ now.classList.remove('playing'); pp.setAttribute('aria-label','재생'); });
+  audio.addEventListener('ended',function(){ next(true); });
+  audio.addEventListener('loadedmetadata',function(){ dur.textContent=fmt(audio.duration); });
+  audio.addEventListener('timeupdate',function(){ cur.textContent=fmt(audio.currentTime); if(!seeking&&audio.duration){ var v=audio.currentTime/audio.duration*1000; seek.value=v; seek.style.setProperty('--p',(v/10)+'%'); } });
+  seek.addEventListener('input',function(){ seeking=true; seek.style.setProperty('--p',(seek.value/10)+'%'); if(audio.duration) cur.textContent=fmt(seek.value/1000*audio.duration); });
+  seek.addEventListener('change',function(){ if(audio.duration) audio.currentTime=seek.value/1000*audio.duration; seeking=false; });
+  if('mediaSession' in navigator){ try{ navigator.mediaSession.setActionHandler('nexttrack',function(){ next(false); }); navigator.mediaSession.setActionHandler('previoustrack',prev); }catch(e){} }
+  load(0,false);
+})();
+</script>
+</body>
+</html>
