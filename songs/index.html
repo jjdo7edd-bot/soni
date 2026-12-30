@@ -151,7 +151,7 @@
   audio.addEventListener('play',function(){ setCov(T[idx].thumb); });
   function load(i,play){
     idx=i; var t=T[i]; audio.src=t.file;
-    nt.textContent=t.title; nn.textContent='Track '+(i+1)+' / '+T.length; nimg.src=t.thumb; if(play||!audio.paused) setCov(t.thumb);
+    nt.textContent=t.title; nn.textContent='Track '+(i+1)+' / '+T.length; nimg.src=t.thumb; setCov(t.thumb);
     els.forEach(function(e,k){ e.classList.toggle('on',k===i); if(k===i) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current'); });
     seek.value=0; seek.style.setProperty('--p','0%'); cur.textContent='0:00'; dur.textContent=fmt(t.dur);
     showLyrics(t);
