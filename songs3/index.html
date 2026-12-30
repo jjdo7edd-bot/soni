@@ -46,7 +46,10 @@
   .ctrl .pp{width:48px;height:48px;border-color:rgba(255,255,255,.35)}
   .ctrl svg{width:16px;height:16px}.ctrl .pp svg{width:20px;height:20px}
   .ctrl .rep,.ctrl .lyr{width:34px;height:34px;opacity:.55}.ctrl .lyr:hover{opacity:1}
-  .ctrl .rep[aria-pressed="true"]{opacity:1;border-color:var(--accent);color:var(--accent)}
+  .ctrl .rep{position:relative}
+  .ctrl .rep.on{opacity:1;border-color:var(--accent);color:var(--accent)}
+  .ctrl .rep .rc{position:absolute;right:-3px;top:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--accent);color:#0a1122;font-size:10px;font-weight:700;line-height:15px;text-align:center;display:none}
+  .ctrl .rep.on .rc{display:block}
   .i-pause{display:none}.playing .i-play{display:none}.playing .i-pause{display:block}
 
   .list{margin:20px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
@@ -102,7 +105,7 @@
     <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
     <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
     <div class="ctrl">
-      <button type="button" class="rep" id="rep" aria-pressed="false" aria-label="전체 반복"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+      <button type="button" class="rep" id="rep" aria-label="반복 끔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
       <button type="button" id="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 12.86a1 1 0 0 1 0-1.72l9.5-6.5A1 1 0 0 1 20 5.5z"/></svg></button>
       <button type="button" class="pp" id="pp" aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
       <button type="button" id="next" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86L15 12.86a1 1 0 0 0 0-1.72L5.5 4.64A1 1 0 0 0 4 5.5z"/></svg></button>
@@ -168,6 +171,7 @@
   function setCov(u){ if(cov && cov.getAttribute('src')!==u) cov.src=u; }
   audio.addEventListener('play',function(){ setCov(T[idx].thumb); });
   function load(i,play){
+    if(typeof repN!=='undefined') repLeft=repN;
     idx=i; var t=T[i]; audio.src=t.file;
     nt.textContent=t.title; nn.textContent='Track '+(i+1)+' / '+T.length; nimg.src=t.thumb; setCov(t.thumb);
     els.forEach(function(e,k){ e.classList.toggle('on',k===i); if(k===i) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current'); });
@@ -182,11 +186,12 @@
   document.getElementById('next').addEventListener('click',function(){ next(false); });
   document.getElementById('prev').addEventListener('click',prev);
   document.getElementById('lyr').addEventListener('click',function(){ if(shown!==idx){ showLyrics(T[idx],idx); hl(); } var sec=document.querySelector('.lyrics'); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'}); });
-  rep.addEventListener('click',function(){ repeatAll=!repeatAll; rep.setAttribute('aria-pressed',repeatAll?'true':'false'); });
+  var repN=0, repLeft=0, rc=document.createElement('span'); rc.className='rc'; rep.appendChild(rc);
+  rep.addEventListener('click',function(){ repN=(repN+1)%3; repLeft=repN; rc.textContent=repN; rep.classList.toggle('on',repN>0); rep.setAttribute('aria-label',repN?('이 곡 '+repN+'번 더 반복'):'반복 끔'); });
   audio.addEventListener('play',updRp); audio.addEventListener('pause',updRp);
   audio.addEventListener('play',function(){ now.classList.add('playing'); pp.setAttribute('aria-label','일시정지'); });
   audio.addEventListener('pause',function(){ now.classList.remove('playing'); pp.setAttribute('aria-label','재생'); });
-  audio.addEventListener('ended',function(){ next(true); });
+  audio.addEventListener('ended',function(){ if(repLeft>0){ repLeft--; audio.currentTime=0; var q=audio.play(); if(q&&q.catch) q.catch(function(){}); } else next(true); });
   audio.addEventListener('loadedmetadata',function(){ dur.textContent=fmt(audio.duration); });
   audio.addEventListener('timeupdate',function(){ cur.textContent=fmt(audio.currentTime); hl(); if(!seeking&&audio.duration){ var v=audio.currentTime/audio.duration*1000; seek.value=v; seek.style.setProperty('--p',(v/10)+'%'); } });
   seek.addEventListener('input',function(){ seeking=true; seek.style.setProperty('--p',(seek.value/10)+'%'); if(audio.duration) cur.textContent=fmt(seek.value/1000*audio.duration); });
