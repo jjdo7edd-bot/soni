@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://jjdo7edd-bot.github.io/soni/songs/cover-og.jpg?v=t6">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <style>
+  @font-face{font-family:'KakaoSmall';src:url(fonts/KakaoSmallSans-Light.woff2) format('woff2');font-weight:300;font-display:swap}
   @font-face{font-family:'KakaoSmall';src:url(fonts/KakaoSmallSans-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'KakaoSmall';src:url(fonts/KakaoSmallSans-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
   @font-face{font-family:'LoraT';src:url(fonts/Lora-title.woff) format('woff');font-weight:400 700;font-display:swap}
@@ -53,14 +54,14 @@
   .list li:first-child{border-top:0}
   .list li:hover{background:rgba(255,255,255,.04)}
   .trk{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;padding:13px 6px 13px 16px;background:transparent;border:0;color:var(--soft);text-align:left;cursor:pointer;font:inherit}
-  .trk .pi{width:12px;height:12px;flex:0 0 auto;color:var(--muted)}
-  .trk .tt{flex:1 1 auto;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trk .no{width:18px;flex:0 0 auto;font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .trk .tt{flex:1 1 auto;min-width:0;font-size:14px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lyb{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:var(--muted);cursor:pointer}
   .lyb:hover{color:#fff;background:rgba(255,255,255,.06)}
   .lyb svg{width:17px;height:17px}
   .lyb:focus-visible{outline:3px solid #fff;outline-offset:1px}
   .list li .d{flex:0 0 auto;padding:0 16px 0 4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .trk.on{color:#fff}.trk.on .tt{font-weight:400;font-size:15.6px;color:var(--accent)}.trk.on .pi{color:var(--accent)}
+  .trk.on{color:#fff}.trk.on .tt{font-weight:300;font-size:15.6px;color:var(--accent)}.trk.on .no{color:var(--accent)}
   .lyb.on{color:var(--accent)}
 
   .lyrics{margin-top:20px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:var(--card)}
@@ -133,8 +134,8 @@
   document.getElementById('meta').textContent=T.length+'곡 · '+Math.round(total/60)+'분';
   T.forEach(function(t,i){
     var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.className='trk';
-    b.innerHTML='<svg class="pi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z" fill="currentColor"/></svg><span class="tt"></span>';
-    b.querySelector('.tt').textContent=t.title; b.setAttribute('aria-label',(i+1)+'번 곡 재생: '+t.title);
+    b.innerHTML='<span class="no"></span><span class="tt"></span>';
+    b.querySelector('.no').textContent=i+1; b.querySelector('.tt').textContent=t.title; b.setAttribute('aria-label',(i+1)+'번 곡 재생: '+t.title);
     b.addEventListener('click',function(){ load(i,true); });
     var ly=document.createElement('button'); ly.type='button'; ly.className='lyb'; ly.setAttribute('aria-label',t.title+' 가사 보기');
     ly.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h9M3 9h9M3 13h6"/><path d="M15 4v8.2"/><circle cx="13.4" cy="13.6" r="1.9"/></svg>';
